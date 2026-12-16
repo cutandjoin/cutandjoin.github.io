@@ -19,16 +19,16 @@ title: "Cjam"
 
 ## Download
 
-### [Download Cjam](https://github.com/cutandjoin/Cjam/releases/download/v2750/cjam_v2750.zip)
+### [Download Cjam](https://github.com/cutandjoin/Cjam/releases/download/v2800/cjam_v2800.zip)
 
-**Version**: 2.7.5.0  
-**Release Date**: Oct 17, 2026  
+**Version**: 2.8.0.0  
+**Release Date**: Dec 16, 2026  
 **File Size**: 54.4 MB  
-**SHA-256**: 49366c5fa059b55a3f36754073b54e957eba35af8e10d557f11174173754bc6a
+**SHA-256**: c33a35114a2722dff67745e493e0554d32fb650ff0e2f7f6deb13b9fd60cb79e
 
 Includes the .NET 8 runtime. No additional software is required.
 
-If the latest version cannot be downloaded, the previous version is available [here](https://github.com/cutandjoin/Cjam/releases/download/v2740/cjam_v2740.zip).
+If the latest version cannot be downloaded, the previous version is available [here](https://github.com/cutandjoin/Cjam/releases/download/v2750/cjam_v2750.zip).
 
 For more information, see the <a href="https://forum.cjmapp.net/index.php">forum</a>.
 
@@ -40,19 +40,19 @@ Resources for multiple languages are available <a href="https://forum.cjmapp.net
 
 Requires Microsoft .NET 8 Runtime.
 
-[Download](https://github.com/cutandjoin/Cjam/releases/download/v2750/cjam_v2750_net8.zip)
+[Download](https://github.com/cutandjoin/Cjam/releases/download/v2800/cjam_v2800_net8.zip)
 
-**File Size**: 2.09 MB  
-**SHA-256**: 1d3afadaa5221f1f1f9ccca933c16631c3101abe45741b328ddc7fe8a097252e
+**File Size**: 2.12 MB  
+**SHA-256**: 3018fd786f4dbc1c976e4938d4060530bfa4640f83fd4cf9e17e50444a247ab2
 
 ### Framework-dependent (.NET 6)
 
 Requires Microsoft .NET 6 Runtime.
 
-[Download](https://github.com/cutandjoin/Cjam/releases/download/v2750/cjam_v2750_net6.zip)
+[Download](https://github.com/cutandjoin/Cjam/releases/download/v2800/cjam_v2800_net6.zip)
 
-**File Size**: 2.09 MB  
-**SHA-256**: dc9b5ddcddc75428aedc94c5a98a08d4d6ece5bd0a9efc3c215a4e3cbbedefa1
+**File Size**: 2.12 MB  
+**SHA-256**: 63d24210c87becaced9a60778d4fb4e6e9a94591f733f3edb5808897724993fc
 
 ## Supported Devices
 
@@ -81,12 +81,22 @@ Requires Microsoft .NET 6 Runtime.
 
 ### Version 2.0.0.0 - Jun 28, 2025
 
-### Version 2.7.5.0 - Oct 17, 2026
-- Fixed a bug that caused an error when displaying image files with incorrect extensions
-- Posted text for several language files on the forum:
-  - Polish: [https://forum.cjmapp.net/viewtopic.php?t=6305](https://forum.cjmapp.net/viewtopic.php?t=6305)
-  - Czech: [https://forum.cjmapp.net/viewtopic.php?t=6306](https://forum.cjmapp.net/viewtopic.php?t=6306)
-  - Portuguese: [https://forum.cjmapp.net/viewtopic.php?t=6307](https://forum.cjmapp.net/viewtopic.php?t=6307)
-  - Spanish: [https://forum.cjmapp.net/viewtopic.php?t=6308](https://forum.cjmapp.net/viewtopic.php?t=6308)
+### Version 2.8.0.0 - Dec 16, 2026
+- Added new command parameters (qfv, qfg)
+- Added new command aliases (mapfader, mapfadea)
+- Added a new value to the command parameter (ct)
+- Added support for new ID3 tag fields (e.g., ReplayGain Track Gain)
+- Changed the definitions of command aliases (selectand, selector, filetovmp3, vmp3tofile, compb, decompb)
+- Changed playback to pause when the audio output device changes
+- Improved the efficiency and stability of file output
+- Improved the security of Lua execution in .cjt/.txt files
+- Improved error handling and overall stability
+- Fixed a bug where MP3s exported with parallel reframing could be corrupted
+- Fixed a bug where fades were not applied correctly during playback under certain conditions
+- Fixed a bug where some command parameters (e.g., qio, qfl) were not reset after reading text on the main screen
+- Added lang.txt entries (prn_c394, pli_c475–pli_c478, scr_d007)
+- Updated lang.txt entries (prn_c223, gst_c024)
+- Fixed several other minor bugs
+
 
 For detailed update information, see the <a href="https://forum.cjmapp.net/viewforum.php?f=3">full changelog</a>.
