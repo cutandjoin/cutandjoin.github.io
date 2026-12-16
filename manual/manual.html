@@ -40,7 +40,7 @@ title: "Manual"
 </head>
 <body>
     <div class="manual-content">
-      <h1>Cjam User Manual (Version 2.7.5.0)</h1>
+      <h1>Cjam User Manual (Version 2.8.0.0)</h1>
         <a name="manual-top"></a>
         <div class="cts">
             <div class="blc">
@@ -888,10 +888,11 @@ title: "Manual"
                         </ul>
                     </li>
                     <li id="prm-ct">
-                        <span>Tags on Copy</span> (ct=0-1,0): Chooses how to handle ID3 tags when exporting MP3s without cutting or joining.
+                        <span>Original Tags</span> (ct=0-2,0): Chooses whether to retain the tags of the Import MP3 in the Export MP3.
                         <ul class="itm">
-                            <li><span>Not Retain</span> (ct=0): Discards ID3 tags from the Import MP3 and creates the Export MP3.</li>
-                            <li><span>Retain</span> (ct=1): Retains ID3 tags from the Import MP3 and creates the Export MP3.</li>
+                            <li><span>Not Retain</span> (ct=0): Does not retain the original tags.</li>
+                            <li><span>Retain if Unmodified</span> (ct=1): Copies the Import MP3 as is when it is exported unchanged and no tags are specified.</li>
+                            <li><span>Retain</span> (ct=2): Retains the original tags of the first Import MP3 in the block, with specified tags taking priority.</li>
                         </ul>
                     </li>
                     <li id="prm-fe">
@@ -1400,7 +1401,7 @@ title: "Manual"
                 <h4>[Specification 1 Tab]</h4>
                 <ul>
                     <li id="prm-sps">
-                        <span>Specified Position</span> (sps=0-1,1): Chooses whether to allow Specified Position specification.
+                        <span>Specified Position</span> (sps=0-1,0): Chooses whether to allow Specified Position specification.
                         <ul class="itm">
                             <li><span>Disallow</span> (sps=0): Does not allow Specified Position specification.</li>
                             <li><span>Allow</span> (sps=1): Allow Specified Position specification. Specified Position is specified for Blocks containing one or more selected Import MP3s.</li>
@@ -1445,7 +1446,7 @@ title: "Manual"
                 <h4>[Specification 2 Tab]</h4>
                 <ul>
                     <li id="prm-sar">
-                        <span>Specified Area</span> (sar=0-1,1): Chooses whether to allow Specified Area specification.
+                        <span>Specified Area</span> (sar=0-1,0): Chooses whether to allow Specified Area specification.
                         <ul class="itm">
                             <li><span>Disallow</span> (sar=0): Does not allow Specified Area specification.</li>
                             <li><span>Allow</span> (sar=1): Allow Specified Area specification. Specified Area is specified for Blocks containing one or more selected Import MP3s.</li>
@@ -1635,7 +1636,7 @@ title: "Manual"
                         <span>Invert Duplicate Destination [IMP3]</span> (qn=0-1,0): If "Operation Condition" is "Duplicate" (qd=1), specifies whether to invert the duplicate location determination method.
                         <ul class="itm">
                             <li><span>Disallow</span> (qn=0): Does not invert.</li>
-                            <li><span>Allow</span> (qn=1): If "Duplicate Destination Origin [IMP3]" is "List Start" (ql=0), uses the end of the Block; if the starting point is "Selected Item" (ql=1), uses the area above each selected item as the duplicate location.</li>
+                            <li><span>Allow</span> (qn=1): If "Duplicate Destination Origin [IMP3]" is "Block Start" (ql=0), uses the end of the Block; if the starting point is "Selected Item" (ql=1), uses the area above each selected item as the duplicate location.</li>
                         </ul>
                     </li>
                     <li id="prm-qo">
@@ -1823,6 +1824,14 @@ title: "Manual"
                         </ul>
                     </li>
                     <li id="prm-qmf"><span>Max Count of Fades</span> (qmf=1-1500,1500): Specifies the maximum number of fades to apply to Import MP3s per Block.</li>
+                    <li id="prm-qfv">
+                        <span>Individual Fade Value Source</span> (qfv=0-2,0): If "Individual Specification Operation Way [Fade/Silence]" is "Add" (qms=2), specifies how to determine the volume of the fade. If "ReplayGain Tag" (qfv=1) or "Volume Analysis" (qfv=2) is selected, the fade length, volume, and shape (qis, qib, qic, qif, qos, qob, qoc, qof) are not used, and the volume of each Import MP3 is changed by a constant amount in steps of 1.5 dB within the range of the fade volume. "Whole" (qfi=0) is treated as "IMP3" (qfi=1). The fade is added each time the operation is applied, even if a fade has already been applied.
+                        <ul class="itm">
+                            <li><span>Manual</span> (qfv=0): Applies the fade with the specified length, volume, and shape (qis, qib, qic, qif, qos, qob, qoc, qof).</li>
+                            <li><span>ReplayGain Tag</span> (qfv=1): Changes the volume based on the ReplayGain tag (ID3v2 or APEv2) of the source MP3 file. The track gain is used, and the album gain is used if there is no track gain.</li>
+                            <li><span>Volume Analysis</span> (qfv=2): Analyzes the loudness (EBU R128) of each Import MP3 within the area (qfs) and changes the volume to match the reference level of ReplayGain 2.0 (-18 LUFS).</li>
+                        </ul>
+                    </li>
                     <li id="prm-qis"><span>Fade-In Length</span> (qis=0.00-10000.00,0.00): Specifies the length of the fade-in effect in seconds.</li>
                     <li id="prm-qib"><span>Fade-In Start Volume</span> (qib=-15.0-90.0,0.0): Specifies the volume decrease at the start of the fade-in effect.</li>
                     <li id="prm-qic"><span>Fade-In End Volume</span> (qic=-15.0-90.0,0.0): Specifies the volume decrease at the end of the fade-in effect.</li>
@@ -1855,9 +1864,9 @@ title: "Manual"
                     <li id="prm-qsi">
                         <span>Individual Specification Unit in Area [Silence]</span> (qsi=0-2,2): If "Individual Specification Operation Way [Fade/Silence]" is "Add" (qms=2), specifies the unit within the area for the operation.
                         <ul class="itm">
-                            <li><span>Whole</span> (qsi=0): Treats the entire area (qfs) as a single unit.</li>
-                            <li><span>IMP3</span> (qsi=1): Applies the operation to each Import MP3 within the area (qfs).</li>
-                            <li><span>IMP3 [Selected]</span> (qsi=2): Applies the operation only to the selected Import MP3 within the area (qfs).</li>
+                            <li><span>Whole</span> (qsi=0): Treats the entire area (qss) as a single unit.</li>
+                            <li><span>IMP3</span> (qsi=1): Applies the operation to each Import MP3 within the area (qss).</li>
+                            <li><span>IMP3 [Selected]</span> (qsi=2): Applies the operation only to the selected Import MP3 within the area (qss).</li>
                         </ul>
                     </li>
                     <li id="prm-qmg"><span>Max Count of Silences</span> (qmg=1-1500,1500): Specifies the maximum number of silence intervals to apply to Import MP3s per Block.</li>
@@ -1926,11 +1935,11 @@ title: "Manual"
                         </ul>
                     </li>
                     <li id="prm-qqi">
-                        <span>Individual Specification Unit in Area [Cue]</span> (qqi=0-2,2): If "Individual Specification Area [Cue]" is "Add" (qqs=2), specifies the unit within the area for the operation.
+                        <span>Individual Specification Unit in Area [Cue]</span> (qqi=0-2,2): If "Individual Specification Operation Way [Cue]" is "Add" (qqs=2), specifies the unit within the area for the operation.
                         <ul class="itm">
-                            <li><span>Whole</span> (qqi=0): Treats the entire area (qqs) as a single unit.</li>
-                            <li><span>IMP3</span> (qqi=1): Applies the operation to each Import MP3 within the area (qqs).</li>
-                            <li><span>IMP3 [Selected]</span> (qqi=2): Applies the operation only to the selected Import MP3 within the area (qqs).</li>
+                            <li><span>Whole</span> (qqi=0): Treats the entire area (qsa) as a single unit.</li>
+                            <li><span>IMP3</span> (qqi=1): Applies the operation to each Import MP3 within the area (qsa).</li>
+                            <li><span>IMP3 [Selected]</span> (qqi=2): Applies the operation only to the selected Import MP3 within the area (qsa).</li>
                         </ul>
                     </li>
                     <li id="prm-qmd"><span>Max Count of Individual Specification Cues</span> (qmd=1-1500,1500): Specifies the maximum number of Cues per Block.</li>
@@ -2146,6 +2155,13 @@ title: "Manual"
                     <li><span>Max VMP3 Folder Count</span> (30-50,30): Specifies the maximum number of folders for Virtual MP3s (ev=1).</li>
                     <li><span>Max VMP3 Folder Count [Temp]</span> (15-30,15): Specifies the maximum number of folders for temporary export Virtual MP3s (ev=2).</li>
                     <li>
+                        <span>Lua</span>: Chooses whether to allow or disallow execution of Lua code in Process Text (Lua) and Definition (Lua) sections.
+                        <ul class="itm">
+                            <li><span>Disallow</span>: Lua code is not executed.</li>
+                            <li><span>Allow</span>: Lua code is executed.</li>
+                        </ul>
+                    </li>
+                    <li>
                         <span>Confirm Dialog [Execute]</span>: Chooses whether to display the confirmation screen at the start of execution.
                         <ul class="itm">
                             <li><span>Hide</span>: Does not display the confirmation screen.</li>
@@ -2207,6 +2223,10 @@ title: "Manual"
                             <li><span>Genre</span>: TCON="string"</li>
                             <li><span>Composer</span>: TCOM="string"</li>
                             <li><span>Comment</span>: COMM="string", specifies line breaks with "&lt;br&gt;"</li>
+                            <li><span>ReplayGain Track Gain</span>: REPLAYGAIN_TRACK_GAIN="number" in dB, such as "-6.54 dB"</li>
+                            <li><span>ReplayGain Track Peak</span>: REPLAYGAIN_TRACK_PEAK="number", such as "0.988553"</li>
+                            <li><span>ReplayGain Album Gain</span>: REPLAYGAIN_ALBUM_GAIN="number" in dB, such as "-7.10 dB"</li>
+                            <li><span>ReplayGain Album Peak</span>: REPLAYGAIN_ALBUM_PEAK="number", such as "1.000000"</li>
                         </ul>
                     </li>
                     <li>
@@ -2960,7 +2980,7 @@ title: "Manual"
                     </table>
                 </div>
                 <p>In the CJAM format, Examples 1 and 2 can be rewritten as Examples 3 and 4, enabling both cutting and joining to be specified in the same notation.</p>
-                <p>Lines starting with "#" create a new Block, paths to MP3s store MP3s into the Block, and lines starting with "mm:ss:ff" add a time spicification Cue (bt) for the Block.</p>
+                <p>Lines starting with "#" create a new Block, paths to MP3s store MP3s into the Block, and lines starting with "mm:ss:ff" add a time specification Cue (bt) for the Block.</p>
                 <p>Cue times can follow either the CUE format "mm:ss:ff" or "mm:ss:fff" (minutes:seconds:milliseconds).</p>
                 <div class="blc">
                     <table>
@@ -3240,7 +3260,7 @@ title: "Manual"
                         </ul>
                     </li>
                     <li id="prm-ut">
-                        <span>Export Text Tag Specification Way</span> (ut=0-1,0): Selects the method for specifying tags during text export (et=1). The parameter value is reset to the default when Cjam exits.
+                        <span>Export Text Tag Specification Way</span> (ut=0-1,1): Selects the method for specifying tags during text export (et=1). The parameter value is reset to the default when Cjam exits.
                         <ul class="itm">
                             <li><span>Match Import Text Location</span> (ut=0): Specifies tags in the same location as the imported text.</li>
                             <li><span>Specify for Each Export MP3</span> (ut=1): Specifies all tags added for each Export MP3.</li>
@@ -3303,8 +3323,9 @@ title: "Manual"
                             <li><span>Right</span> (qfm=2): Changes the volume of the right channel.</li>
                         </ul>
                     </li>
+                    <li id="prm-qfg"><span>Individual Fade Value Adjustment</span> (qfg=-30.0-30.0,0.0): Specifies the volume decrease in dB to add to the value determined during fade (qmt) application if "Individual Fade Value Source" is "ReplayGain Tag" (qfv=1) or "Volume Analysis" (qfv=2). Positive values lower the volume, and negative values raise it. Raising the volume may cause clipping. Import MP3s whose value cannot be determined are not changed. The parameter value is reset to the default after reading the text.</li>
                     <li id="prm-so">
-                        <span>Source for Calculating Silence Addiotion Interval</span> (so=0-1,0): Specifies the reference length for calculating silence intervals if "Silence Value Unit" is "Times" (su=1). The parameter value is reset to the default when Cjam exits.
+                        <span>Source for Calculating Silence Addition Interval</span> (so=0-1,0): Specifies the reference length for calculating silence intervals if "Silence Value Unit" is "Times" (su=1). The parameter value is reset to the default when Cjam exits.
                         <ul class="itm">
                             <li><span>Length of Import MP3</span> (so=0): Uses the length of each Import MP3 as the basis.</li>
                             <li><span>Length from Block start</span> (so=1): Uses the length from the start of the Block to the start of each Import MP3 as the basis.</li>
@@ -3340,7 +3361,7 @@ title: "Manual"
                     <li id="prm-rh"><span>Virtual MP3 Export Label</span> (rh="string",""): Specifies the label to be added to the folder when exporting Virtual MP3s. The label is displayed on the "VMP3" screen. The parameter value is reset to the default when Cjam exits.</li>
                     <li id="prm-ra"><span>Virtual MP3 Export Comment</span> (ra="string",""): Specifies a comment about the export of Virtual MP3s. The comment is displayed on the "VMP3" screen. The parameter value is reset to the default when Cjam exits.</li>
                     <li id="prm-va">
-                        <span>Limiting the Range of Virtual MP3 Specification by Text 1 [Folder Attribute]</span> (va=0-2,0): Limits the range of Virtual MP3 specification by text (it=1,tt=2-3) based on folder attributes. The parameter value is reset to the default when Cjam exits.
+                        <span>Limiting the Range of Virtual MP3 Specification by Text 1 [Folder Attribute]</span> (va=0-2,0): Limits the range of Virtual MP3 specification by text (it=1,tt=2-3) based on folder attributes. The parameter value is reset to the default after reading the text.
                         <ul class="itm">
                             <li><span>No Limitation</span> (va=0): Targets all Virtual MP3s that are exported (ev=1-2).</li>
                             <li><span>Regular VMP3</span> (va=1): Targets regular exported Virtual MP3s (ev=1).</li>
@@ -3348,11 +3369,11 @@ title: "Manual"
                         </ul>
                     </li>
                     <li id="prm-vf">
-                        <span>Limiting the Range of Virtual MP3 Specification by Text 2-1 [Folder Number]</span> (vf=-100-100,0): Refines the range of specification from Limitation 1 (va) by specifying folder "Number" (vf) and "Count" (vc) of Virtual MP3 folders. The "Number" (vf) specifies any folder from the topmost '1' to the bottommost 'n' folder in the list on the "VMP3" screen. A negative value in the number will reverse the starting point, making the bottommost folder '1' and the topmost folder 'n'. The parameter value is reset to the default when Cjam exits.
+                        <span>Limiting the Range of Virtual MP3 Specification by Text 2-1 [Folder Number]</span> (vf=-100-100,0): Refines the range of specification from Limitation 1 (va) by specifying folder "Number" (vf) and "Count" (vc) of Virtual MP3 folders. The "Number" (vf) specifies any folder from the topmost '1' to the bottommost 'n' folder in the list on the "VMP3" screen. A negative value in the number will reverse the starting point, making the bottommost folder '1' and the topmost folder 'n'. The parameter value is reset to the default after reading the text.
                     </li>
-                    <li id="prm-vc"><span>Limiting the Range of Virtual MP3 Specification by Text 2-2 [Folder Count]</span> (vc=1-100,1): Specifies multiple consecutive folders starting from the folder designated by "Number" (vf). The parameter value is reset to the default when Cjam exits.</li>
-                    <li id="prm-vn"><span>Limiting the Range of Virtual MP3 Specification by Text 3 [Folder Label]</span> (vn="string",""): Refines the range of specification from Limitation 1 and 2 (va,vf,vc) based on the labels of Virtual MP3 folders. The parameter value is reset to the default when Cjam exits.</li>
-                    <li id="prm-vl"><span>Limiting the Range of Virtual MP3 Specification by Text 4 [VMP3 Label]</span> (vl="string",""): Refines the range of specification from Limitation 1, 2, and 3 (va,vf,vc,vn) based on the labels of Virtual MP3s. The parameter value is reset to the default when Cjam exits.</li>
+                    <li id="prm-vc"><span>Limiting the Range of Virtual MP3 Specification by Text 2-2 [Folder Count]</span> (vc=1-100,1): Specifies multiple consecutive folders starting from the folder designated by "Number" (vf). The parameter value is reset to the default after reading the text.</li>
+                    <li id="prm-vn"><span>Limiting the Range of Virtual MP3 Specification by Text 3 [Folder Label]</span> (vn="string",""): Refines the range of specification from Limitation 1 and 2 (va,vf,vc) based on the labels of Virtual MP3 folders. The parameter value is reset to the default after reading the text.</li>
+                    <li id="prm-vl"><span>Limiting the Range of Virtual MP3 Specification by Text 4 [VMP3 Label]</span> (vl="string",""): Refines the range of specification from Limitation 1, 2, and 3 (va,vf,vc,vn) based on the labels of Virtual MP3s. The parameter value is reset to the default after reading the text.</li>
                     <li id="prm-ddi"><span>MP3 Folder Structure [Profile]</span> (ddi="string",""): Specifies the structure of the MP3 folder. This specification takes precedence over "MP3 Folder Structure [General Settings]". The parameter value is reset to the default when Cjam exits.</li>
                     <li id="prm-ddn"><span>MP3 Folder Name [Profile]</span> (ddn="string",""): Specifies the name of the MP3 folder. This specification takes precedence over "MP3 Folder Name [General Settings]". The parameter value is reset to the default when Cjam exits.</li>
                     <li id="prm-dvn"><span>VMP3 Folder Name [Profile]</span> (dvn="string",""): Specifies the name of the Virtual MP3 folder name. This specification takes precedence over "VMP3 Folder Name [General Settings]". The parameter value is reset to the default when Cjam exits.</li>
@@ -3389,7 +3410,7 @@ title: "Manual"
                         </ul>
                     </li>
                     <li id="prm-wt">
-                        <span>Sub-screen for Changing State</span> (wt=0-3,1): Specifies the sub-screen for changing state. The parameter value is reset to the default after the attempt to change.
+                        <span>Sub-screen for Changing State</span> (wt=0-3,0): Specifies the sub-screen for changing state. The parameter value is reset to the default after the attempt to change.
                         <ul class="itm">
                             <li><span>None</span> (wt=0): Does not change the state of the sub-screen.</li>
                             <li><span>VMP3</span> (wt=1): Changes the "VMP3" screen.</li>
@@ -4079,7 +4100,7 @@ title: "Manual"
                     <li><span>CUTN</span>: si=0,sp=2,it=1,dd=1,ri=1,rt=1,rc=1,mi=1,mt=1,mc=1,dr=1,pv=1,dt=1,ed=DeskTop,em=1,sr=1,srv=1,sn="CUTN"</li>
                     <li><span>JOIN</span>: si=0,sp=2,it=1,dd=1,ri=1,rt=1,rc=0,mi=1,mt=1,mc=0,dr=0,pv=1,dt=1,ed=DeskTop,em=1,sr=1,srv=1,sn="JOIN"</li>
                     <li><span>JOINN</span>: si=0,sp=2,it=1,dd=1,ri=1,rt=1,rc=1,mi=1,mt=1,mc=1,dr=1,pv=1,dt=1,ed=DeskTop,em=1,sr=1,srv=1,sn="JOINN"</li>
-                    <li><span>SHARE</span>: si=0,sp=2,it=1,dd=1,ri=1,rt=1,rc=1,mi=1,mt=1,mc=1,dr=1,pv=1,dt=1,ed=DeskTop,em=1,sr=1,srv=1,dg=1,mf="",sn="SHARE"</li>
+                    <li><span>SHARE</span>: si=0,sp=2,it=1,dd=1,ri=1,rt=1,rc=0,mi=1,mt=1,mc=0,dr=0,pv=1,dt=1,ed=DeskTop,em=1,sr=1,srv=1,dg=1,mf="",sn="SHARE"</li>
                     <li><span>SHAREN</span>: si=0,sp=2,it=1,dd=1,ri=1,rt=1,rc=1,mi=1,mt=1,mc=1,dr=1,pv=1,dt=1,ed=DeskTop,em=1,sr=1,srv=1,dg=1,mf="",sn="SHAREN"</li>
                     <li><span>IMPORT</span> (cb): si=0,sp=2,it=1,dd=1,ri=1,rt=1,rc=0,mi=1,mt=1,mc=0,dr=0,pv=1,ev=2,cd=0,sr=1,srv=1,sn="IMPORT"</li>
                     <li><span>VCUT</span>: si=0,sp=2,it=1,tt=2,va=2,tg=1,tn=1,pv=1,ae=1,ev=2,cd=0,sn="VCUT"</li>
@@ -4163,8 +4184,8 @@ title: "Manual"
                     <li><span>SELECTNUMBERINB</span> (lw): la=1,lc=0,ld=10,lw="1",in="SELECTNUMBERINB"</li>
                     <li><span>SELECTNUMBER</span> (lw): la=1,lc=1,ld=10,lw="1",in="SELECTNUMBER"</li>
                     <li><span>SELECTNUMBERB</span> (lw): la=2,lc=1,ld=10,lw="1",in="SELECTNUMBERB"</li>
-                    <li><span>SELECTAND</span>: lx=1</li>
-                    <li><span>SELECTOR</span>: lx=2</li>
+                    <li><span>SELECTAND</span>: lx=2</li>
+                    <li><span>SELECTOR</span>: lx=1</li>
                     <li><span>SELECTXOR</span>: lx=3</li>
                     <li><span>SELECTUNIT</span> (la,lb,lc): la=1,lb=0,lc=1</li>
                     <li><span>SPECIFYPOS</span>(pso,psn,psu,psr): sps=1,pso=0,psn=30.00,psu=0,psr=0</li>
@@ -4212,8 +4233,10 @@ title: "Manual"
                     <li><span>PROTECTFS</span> (qmt): qa=1,qd=10,qmt=0,qmw=1,qms=0,in="PROTECTFS"</li>
                     <li><span>FIXFS</span> (qmt): qa=1,qd=10,qmt=0,qmw=1,qms=1,in="FIXFS"</li>
                     <li><span>UNFIXFS</span> (qmt): qa=1,qd=10,qmt=0,qmw=0,qms=1,in="UNFIXFS"</li>
-                    <li><span>MAPFADE</span>(qfs,qfi,qmf,qis,qib,qic,qif,qos,qob,qoc,qof): qa=1,qd=10,qmt=0,qmw=1,qms=2,qfs=0,qfi=2,qmf=1500,qis=3.00,qib=60.0,qic=0.0,qif=0,qos=3.00,qob=0.0,qoc=60.0,qof=0,in="MAPFADE"</li>
-                    <li><span>MAPFADEOPT</span>(qio,qoo,qfl,qfm,qii,qid): qio=0.00,qoo=0.00,qfl=1,qfm=0,qii=0.00,qid=0.00,in="MAPFADEOPT"</li>
+                    <li><span>MAPFADE</span>(qfs,qfi,qmf,qis,qib,qic,qif,qos,qob,qoc,qof): qa=1,qd=10,qmt=0,qmw=1,qms=2,qfs=0,qfi=2,qfv=0,qmf=1500,qis=3.00,qib=60.0,qic=0.0,qif=0,qos=3.00,qob=0.0,qoc=60.0,qof=0,in="MAPFADE"</li>
+                    <li><span>MAPFADER</span>(qfs,qfi,qmf,qfg): qa=1,qd=10,qmt=0,qmw=1,qms=2,qfs=0,qfi=2,qfv=1,qmf=1500,qfg=0.0,in="MAPFADER"</li>
+                    <li><span>MAPFADEA</span>(qfs,qfi,qmf,qfg): qa=1,qd=10,qmt=0,qmw=1,qms=2,qfs=0,qfi=2,qfv=2,qmf=1500,qfg=0.0,in="MAPFADEA"</li>
+                    <li><span>MAPFADEOPT</span>(qio,qoo,qfl,qfm,qii,qid,qfg): qio=0.00,qoo=0.00,qfl=1,qfm=0,qii=0.00,qid=0.00,qfg=0.0,in="MAPFADEOPT"</li>
                     <li><span>MAPSILENCE</span>(qss,qsi,qmg,qsv,qsm,qsq): qa=1,qd=10,qmt=0,qmw=1,qms=2,qss=0,qsi=2,qmg=1500,qsv=1.0,qsm=1,qsq=1,in="MAPSILENCE"</li>
                     <li><span>PROTECTCUE</span> (qqt): qa=2,qd=11,qqt=0,qqw=1,qqs=0,in="PROTECTCUE"</li>
                     <li><span>FIXCUE</span> (qqt): qa=2,qd=11,qqt=0,qqw=1,qqs=1,in="FIXCUE"</li>
@@ -4223,7 +4246,7 @@ title: "Manual"
                     <li><span>MAPCUES</span>(qsa,qqi,qmr,qgt,qft,qbo,qao,qcl,qcr): qa=1,qd=11,qqt=0,qqw=1,qqs=2,qsa=0,qqi=0,qbs=1,qmr=1500,qgt=30,qft=15,qbo=15,qao=15,qcl=1,qcr=50,in="MAPCUES"</li>
                     <li><span>MAPCUEE</span>(qsa,qqi,qme,qdn,qdu,qdl,qdo): qa=1,qd=11,qqt=0,qqw=1,qqs=2,qsa=0,qqi=0,qbe=1,qme=1500,qdn=3.00,qdu=0,qdl=0,qdo=0.00,in="MAPCUEE"</li>
                     <li><span>VIRTUALIZE</span>: qa=1,qd=12,in="VIRTUALIZE"</li>
-                    <li><span>SPLITC</span> (cs): qa=1,qd=4,cs=2,in="SPLITC"</li>
+                    <li><span>SPLITC</span> (cs): qa=1,qd=3,cs=2,in="SPLITC"</li>
                     <li><span>MERGEC</span> (cm): qa=1,qd=4,cm=2,in="MERGEC"</li>
                     <li><span>REBLOCKC</span> (qq): qa=1,qd=5,cs=2,cm=2,in="REBLOCKC"</li>
                     <li><span>CONVERTC</span> (qdw,qdc): qa=1,qc=0,qd=7,qdw=0,qdc=2,in="CONVERTC"</li>
@@ -4246,8 +4269,8 @@ title: "Manual"
                     <li><span>MAKETDIR</span> (dtn): dtn=""</li>
                     <li><span>ADDTAG</span> (dtg): dtg=""</li>
                     <li><span>VERIFYLENGTH</span> (dln): dln=""</li>
-                    <li><span>FILETOVMP3</span> (rn): si=0,sp=2,im=1,ar=1,pv=1,ev=1,ct=1,sn="FILETOVMP3"</li>
-                    <li><span>VMP3TOFILE</span> (mf): si=0,sp=2,iv=1,ar=1,pv=1,em=1,ct=1,sn="VMP3TOFILE"</li>
+                    <li><span>FILETOVMP3</span> (rn): si=0,sp=2,im=1,ar=1,pv=1,ev=1,sn="FILETOVMP3"</li>
+                    <li><span>VMP3TOFILE</span> (mf): si=0,sp=2,iv=1,ar=1,pv=1,em=1,ct=2,sn="VMP3TOFILE"</li>
                     <li><span>SETANY</span> (st,si,sp,sa): st=1,si=-1,sp=1,sa=1</li>
                     <li><span>SETITEMS</span>: st=1,si=-1,sp=1,sa=1</li>
                     <li><span>SETTEMP</span> (sa): st=1,si=0,sp=2,sa=1</li>
@@ -4276,6 +4299,7 @@ title: "Manual"
                     <li>Import MP3s created from Virtual MP3s (identified by an asterisk (*) in the main screen list) cannot be moved (mo=1).</li>
                     <li>Virtual MP3s will become unusable if the source MP3 files are deleted or no longer exist.</li>
                     <li>Applying the fade effect (fd=1/qmt=0,1) may not work correctly on certain files, such as joint stereo MP3s.</li>
+                    <li>ReplayGain tags of MP3 files are not applied during playback in Cjam.</li>
                     <li>Using the "Undo" and "Redo" options from the menu bar will not restore certain items, including sequential run items and Virtual MP3 exports.</li>
                     <li><p>The following characters cannot be used in profile names (e.g., `sn`):</p><p>, = ; \ " ( )</p></li>
                     <li><p>The following characters cannot be used in file names, folder names, or labels:</p><p>\ / : * ? " &lt; &gt; | . ;</p></li>
